@@ -1,0 +1,6 @@
+{
+  "name": "aisdr-plugins",
+  "owner": { "name": "AiSDR Inc." },
+  "description": "AiSDR's plugin for Claude: find buyers, build, launch and review outbound campaigns with AiSDR.",
+  "plugins": [{ "name": "aisdr", "source": "./" }]
+}

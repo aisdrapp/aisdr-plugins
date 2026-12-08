@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "aisdr": { "type": "http", "url": "https://api.aisdr.com/mcp" }
+  }
+}

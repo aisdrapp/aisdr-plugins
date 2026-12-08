@@ -1,0 +1,18 @@
+{
+  "name": "aisdr",
+  "displayName": "AiSDR",
+  "version": "1.0.0",
+  "description": "Plan and launch outreach with AiSDR in Claude. Find buyers with Deep Search, enrich them, build, launch and review email and LinkedIn campaigns, and set up sending mailboxes. Connects the AiSDR MCP server and adds sales workflows that show a plan and wait for your yes before anything costs credits or changes AiSDR.",
+  "author": {
+    "name": "AiSDR Inc.",
+    "email": "mcp@aisdr.com",
+    "url": "https://aisdr.com"
+  },
+  "homepage": "https://aisdr.com",
+  "license": "MIT",
+  "icon": "assets/icon.png",
+  "privacyPolicyUrl": "https://aisdr.com/privacy-statement/",
+  "termsOfServiceUrl": "https://aisdr.com/terms/",
+  "supportUrl": "https://help.aisdr.com",
+  "keywords": ["sales", "outbound", "lead generation", "email campaigns", "aisdr", "ai sdr", "sdr", "gtm"]
+}

@@ -1,0 +1,62 @@
+---
+name: launch-campaign
+description: Build an AiSDR email or LinkedIn campaign and launch it with the user's approval. Use when the user asks to create, set up or launch a campaign, for example "build an email campaign for these leads and launch it with my approval" or "turn this idea into a campaign". Creates an inactive draft, waits for the build, shows the audience, senders and the real messages, and launches only after a separate yes, then checks that it is active and scheduled to send. A draft is never a launch.
+---
+
+# Launch a campaign
+
+Explicit instructions from the user take priority over this workflow. AiSDR still shows a plan and waits for the user's yes before anything that spends credits or changes AiSDR.
+
+Goal: a campaign that is really running, with the user having seen and approved its audience, senders and messages. Two separate yeses: one to create the draft, one to launch it.
+
+Tools come from the AiSDR connector. `create_campaign` and `update_campaign` need the connection with changes allowed; if they are missing, tell the user to reconnect AiSDR and allow changes, and stop.
+
+## 1. Gather the strategy
+
+Read `get_company_knowledge` first (website, offer, proof points) so you ask only for what it does not cover. In one message, ask for what is still missing:
+
+- **Audience:** a `batchId` from `find_leads` or `import_leads`, a CRM list, or a description to search for. For a description, follow `get_playbook` with name `choose-lead-source` to pick `leadDatabase` and `searchMode`.
+- **Offer and goal:** what the campaign asks for (a meeting, a trial, a reply).
+- **Channels and sequence:** email, LinkedIn or both; suggest 3 to 4 email steps if the user has no preference.
+
+Never invent the offer, the proof points or the audience.
+
+## 2. Create the draft
+
+Call `create_campaign` with the full strategy. Use `importedLeads: { batchId }` when the people were already found; otherwise the campaign runs its own first lead search, which costs MCP credits.
+
+The first call creates nothing. Show the plan: name, audience, channels and steps, senders, and the credits the first lead search can spend. Ask `data.decision`. If the user only wanted a plan, stop here. After the yes, call again with the same strategy plus `confirmationToken` (valid 10 minutes; if it expired, plan again and ask again).
+
+Say clearly that this is an inactive draft and nothing is sent yet.
+
+## 3. Wait for the build
+
+Building takes about 10 minutes. Call `get_campaigns` with `view: "build_status"` and the campaign id, then again every minute or two while phases are running. Report what is done, the real lead count, the senders, and any blockers. Never say a phase is done before `build_status` says so.
+
+If there are blockers, name each one with its fix: for example no active sender (connect a mailbox in AiSDR or use the `sending-infrastructure` playbook), no leads (widen the audience), messaging not ready. Do not offer the launch while blockers remain.
+
+## 4. Show what will be sent
+
+Call `get_campaigns` with `view: "preview"` and show each message as its own block with its step, day and subject. These are the messages AiSDR writes for real leads, not copy written by the assistant. If the user wants changes, use the `campaign-messaging-sections` playbook, then preview again.
+
+## 5. Launch
+
+Only when `build_status` shows no blockers and the user asks to launch, call `update_campaign` with `action: "settings"`, the campaign id in `campaignIds`, `operation: "changeCampaignStatus"` and `payload: { status: "Active" }`. It returns a plan first: show it, say that launching starts sending to real leads on the campaign's schedule, and ask `data.decision`. Only after the user's explicit yes, call again with `confirmationToken`.
+
+If the user did not answer, said "not yet", or approved something else, do not launch. Approving the draft is not approval to launch.
+
+## 6. Check it is running
+
+Right after the launch call returns success:
+
+- `get_campaigns` with `view: "build_status"`: the campaign is Active and its senders are active.
+- `campaign_report` with `view: "campaign"`: the status and the sending schedule (days and hours).
+
+Tell the user it is active and when the first emails go out according to the schedule. If the status did not change or a sender is disconnected, say so and give the fix; never say the campaign is running unless the tools show it.
+
+## Guardrails
+
+- AiSDR never sends a message from the chat. Emails go out from the connected mailboxes on the campaign's schedule; never say a message was sent.
+- Creating a draft is not a launch. Every launch needs its own explicit yes.
+- Before each paid step, say what it costs. If credits are short, say so with the balance from the result.
+- If a call fails, retry once with the same arguments; if it fails again, stop and tell the user what failed.
