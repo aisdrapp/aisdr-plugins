@@ -46,7 +46,7 @@ In Claude Code, install it in one step:
 - Anything that spends credits or changes AiSDR is shown first as a plan with its cost, and runs only after your
   explicit yes.
 - Paid actions use your company's AiSDR credits: the monthly MCP credits included in your plan, and mailbox and domain
-  credits bought in the AiSDR app. Nothing is bought or paid for in the chat. When credits run out, the assistant points
+  credits bought in the AiSDR app. Mailbox and domain orders consume existing credits; subscription payments and credit purchases happen in the AiSDR app. When credits run out, the assistant points
   you to the AiSDR app.
 - AiSDR never sends a message from the chat. Approved campaigns send from your connected mailboxes on the campaign's
   schedule.
@@ -57,7 +57,7 @@ In Claude Code, install it in one step:
 - Returned to the chat: your AiSDR data needed for the task, such as campaigns and their results, leads with names,
   work emails and LinkedIn profiles, replies and drafts.
 - Phone numbers never appear in the chat. They are only in CSV exports, which are deleted within about two days.
-- AiSDR processes this data under its privacy statement: https://aisdr.com/privacy-statement/. Not for users under 18.
+- AiSDR processes this data under its privacy policy: https://aisdr.com/privacy/. Not for users under 18.
 
 ## Disconnect
 
@@ -73,5 +73,5 @@ assistant.
 ## Support and legal
 
 - Support: help@aisdr.com, https://help.aisdr.com
-- Privacy: https://aisdr.com/privacy-statement/
+- Privacy: https://aisdr.com/privacy/
 - Terms: https://aisdr.com/terms/
