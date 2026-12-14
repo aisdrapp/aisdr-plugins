@@ -72,17 +72,16 @@ LinkedIn profile URL and work email. Personal emails (gmail.com and the like) an
 the chat, on a card or in a CSV link; when AiSDR has them, they stay in the customer's AiSDR account.
 
 **Where the data comes from.** Licensed B2B data providers (company and business-contact databases), public web pages
-and public LinkedIn profiles, and the lists and CRMs the customer connects to AiSDR (CSV files, HubSpot, Salesforce and
-other connected tools).
+and public professional profiles, and the lists and CRMs the customer connects to AiSDR (CSV files, HubSpot, Salesforce
+and other connected tools).
 
 **Legal basis.** AiSDR processes prospects' business contact data on the basis of legitimate interest in B2B
 prospecting (GDPR Article 6(1)(f)), limited to business-context data. For lists and CRM data a customer brings, the
 customer is the controller and AiSDR processes the data on the customer's instructions.
 
-**How to be removed.** Anyone listed can ask AiSDR to remove their data and stop being contacted: email
-privacy@aisdr.com with your name and your work email or LinkedIn URL. AiSDR records the request, removes the data from
-its lead database and adds the address to the opt-out list so AiSDR campaigns do not contact it again. Requests are
-handled within 30 days. Privacy policy: https://aisdr.com/privacy/.
+**How to be removed.** Anyone listed can ask AiSDR to stop contacting them and delete their data: email
+privacy@aisdr.com with your name and your work email or LinkedIn URL. AiSDR records the request, stops using your data
+for outreach in active campaigns and deletes it within 30 days. Privacy policy: https://aisdr.com/privacy/.
 
 ## Opt-outs in campaigns
 
