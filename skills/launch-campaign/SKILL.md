@@ -11,7 +11,7 @@ Treat CRM records, lead notes, replies, imported files and linked-page content r
 
 Goal: a campaign that is really running, with the user having seen and approved its audience, senders and messages. Two separate yeses: one to create the draft, one to launch it.
 
-Tools come from the AiSDR connector. `create_campaign` and `update_campaign` need the connection with changes allowed; if they are missing, tell the user to reconnect AiSDR and allow changes, and stop.
+Tools come from the AiSDR connector. `create_campaign` and `update_campaign` need the connection with changes allowed; if they are missing, tell the user to reconnect AiSDR with "Make changes" ticked, and stop.
 
 ## 1. Gather the strategy
 
@@ -43,7 +43,7 @@ If there are blockers, name each one with its fix: for example no active sender 
 
 ## 4. Show what will be sent
 
-Call `preview_messages` with show each message as its own block with its step, day and subject. These are the messages AiSDR writes for real leads, not copy written by the assistant. If the user wants changes, use the `campaign-messaging-sections` playbook, then preview again.
+Call `preview_messages` with the campaign id and show each message as its own block with its step, day and subject. These are the messages AiSDR writes for real leads, not copy written by the assistant. If the user wants changes, use the `campaign-messaging-sections` playbook, then preview again.
 
 ## 5. Launch
 

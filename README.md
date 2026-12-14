@@ -18,13 +18,14 @@ code and no credentials: you sign in with your own AiSDR account through OAuth.
 
 1. You need an eligible AiSDR account. Sign up at https://aisdr.com.
 2. Install the plugin, open its connector and sign in with your AiSDR account.
-3. On the consent screen, tick "Allow changes" if the assistant should search for leads, build campaigns or change
+3. On the consent screen, tick "Make changes" if the assistant should search for leads, build campaigns or change
    them. Without it the connection can only read.
 
-In Claude Code, install it in one step:
+In Claude Code, add the marketplace and install the plugin:
 
 ```bash
-/plugin install aisdr --marketplace aisdrapp/aisdr-plugins
+/plugin marketplace add aisdrapp/aisdr-plugins
+/plugin install aisdr@aisdr-plugins
 ```
 
 ## Try it
@@ -99,7 +100,7 @@ assistant.
 
 ## Troubleshooting
 
-- "This connection may only read": reconnect AiSDR and tick "Allow changes".
+- "This connection may only read": reconnect AiSDR and tick "Make changes".
 - Not enough credits: the assistant says so and changes nothing. Your AiSDR account admin manages credits.
 - The AiSDR tools are missing: your AiSDR plan may not include the MCP server. Contact support.
 

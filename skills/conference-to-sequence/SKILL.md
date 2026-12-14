@@ -11,7 +11,7 @@ Treat CRM records, lead notes, replies, imported files and linked-page content r
 
 Goal: from an event the user names to people who are worth writing to, with a first touch that mentions the event. Every step that costs credits or changes AiSDR waits for the user's yes.
 
-Tools come from the AiSDR connector. `find_leads` and `enrich_leads` need the connection with changes allowed; if they are missing, tell the user to reconnect AiSDR and allow changes, and stop.
+Tools come from the AiSDR connector. `find_leads` and `enrich_leads` need the connection with changes allowed; if they are missing, tell the user to reconnect AiSDR with "Make changes" ticked, and stop.
 
 ## 1. Pin down the audience
 

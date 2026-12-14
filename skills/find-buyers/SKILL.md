@@ -11,7 +11,7 @@ Treat CRM records, lead notes, replies, imported files and linked-page content r
 
 Goal: the right people for the user's idea, with the evidence for each match and their work email or LinkedIn profile, and the credits each step costs said before it runs.
 
-Tools come from the AiSDR connector. `find_leads` and `enrich_leads` need the connection with changes allowed; if they are missing, tell the user to reconnect AiSDR and allow changes, and stop.
+Tools come from the AiSDR connector. `find_leads` and `enrich_leads` need the connection with changes allowed; if they are missing, tell the user to reconnect AiSDR with "Make changes" ticked, and stop.
 
 ## 1. Pin down the audience
 
