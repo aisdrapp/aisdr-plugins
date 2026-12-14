@@ -1,11 +1,18 @@
 # AiSDR
 
-AiSDR helps founders, marketers and sales teams plan and run outbound from their AI assistant. Find the right buyers
-with Deep Search, enrich them with work emails and LinkedIn profiles, build personalized email and LinkedIn campaigns,
-approve the launch, and use the results to improve the next campaign.
+AiSDR helps founders, marketers and sales teams plan and run B2B outbound from their AI assistant. Find the right
+buyers with Deep Search, enrich them with work emails and LinkedIn profiles, build personalized email and LinkedIn
+campaigns, approve the launch, and use the results to improve the next campaign.
 
 This plugin connects the AiSDR MCP server (`https://api.aisdr.com/mcp`) and adds sales workflows as skills. It holds no
 code and no credentials: you sign in with your own AiSDR account through OAuth.
+
+## What it does
+
+- Finds business contacts that match an audience or a signal (AiSDR Deep Search, LinkedIn engagement, your CRM lists).
+- Fills in missing work emails and LinkedIn profiles.
+- Builds, previews and launches email and LinkedIn campaigns, and reviews their results and replies.
+- Sets up and checks sending mailboxes.
 
 ## Get started
 
@@ -45,19 +52,46 @@ In Claude Code, install it in one step:
 
 - Anything that spends credits or changes AiSDR is shown first as a plan with its cost, and runs only after your
   explicit yes.
-- Paid actions use your company's AiSDR credits: the monthly MCP credits included in your plan, and mailbox and domain
-  credits bought in the AiSDR app. Mailbox and domain orders consume existing credits; subscription payments and credit purchases happen in the AiSDR app. When credits run out, the assistant points
-  you to the AiSDR app.
+- Paid actions only spend credits already on your company's AiSDR account: the monthly MCP credits included in your
+  plan, and mailbox and domain credits. Nothing is bought in the chat. When credits are short, the assistant says so
+  and changes nothing.
 - AiSDR never sends a message from the chat. Approved campaigns send from your connected mailboxes on the campaign's
-  schedule.
+  schedule, and replies are sent from the AiSDR inbox.
 
 ## Your data
 
 - Sent to AiSDR: what the assistant passes to the tools, such as audience criteria, campaign settings and message text.
 - Returned to the chat: your AiSDR data needed for the task, such as campaigns and their results, leads with names,
   work emails and LinkedIn profiles, replies and drafts.
-- Phone numbers never appear in the chat. They are only in CSV exports, which are deleted within about two days.
 - AiSDR processes this data under its privacy policy: https://aisdr.com/privacy/. Not for users under 18.
+
+## Data about the people it finds
+
+**What the tools return.** Business contact details only: name, job title, employer, company website, city or country,
+LinkedIn profile URL and work email. Personal emails (gmail.com and the like) and phone numbers are never returned in
+the chat, on a card or in a CSV link; when AiSDR has them, they stay in the customer's AiSDR account.
+
+**Where the data comes from.** Licensed B2B data providers (company and business-contact databases), public web pages
+and public LinkedIn profiles, and the lists and CRMs the customer connects to AiSDR (CSV files, HubSpot, Salesforce and
+other connected tools).
+
+**Legal basis.** AiSDR processes prospects' business contact data on the basis of legitimate interest in B2B
+prospecting (GDPR Article 6(1)(f)), limited to business-context data. For lists and CRM data a customer brings, the
+customer is the controller and AiSDR processes the data on the customer's instructions.
+
+**How to be removed.** Anyone listed can ask AiSDR to remove their data and stop being contacted: email
+privacy@aisdr.com with your name and your work email or LinkedIn URL. AiSDR records the request, removes the data from
+its lead database and adds the address to the opt-out list so AiSDR campaigns do not contact it again. Requests are
+handled within 30 days. Privacy policy: https://aisdr.com/privacy/.
+
+## Opt-outs in campaigns
+
+- A person who replies that they do not want to be contacted (for example "unsubscribe" or "do not contact me") is
+  recognized automatically and added to the company's opt-out list; AiSDR does not contact them again.
+- Campaigns can add an unsubscribe link to every email (a setting on the campaign).
+- Customers keep do-not-contact (suppression) lists in AiSDR, and every campaign checks them before each send.
+- Campaign emails go out from the customer's own named mailboxes, so the recipient always knows who wrote and can
+  answer directly.
 
 ## Disconnect
 
@@ -67,7 +101,7 @@ assistant.
 ## Troubleshooting
 
 - "This connection may only read": reconnect AiSDR and tick "Allow changes".
-- Not enough credits: buy more in the AiSDR app, then ask again.
+- Not enough credits: the assistant says so and changes nothing. Your AiSDR account admin manages credits.
 - The AiSDR tools are missing: your AiSDR plan may not include the MCP server. Contact support.
 
 ## Support and legal

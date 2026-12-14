@@ -53,6 +53,6 @@ Offer to build a campaign from these people with the `launch-campaign` playbook 
 ## Guardrails
 
 - Never guess an email or a LinkedIn URL. Missing stays missing; the CSV link carries the full batch.
-- Phone numbers never go into the chat, only in the CSV link the tool returns.
+- Phone numbers and personal emails never go into the chat or the CSV: AiSDR saves them, and the user sees them in the AiSDR app.
 - Before each paid step, say what it costs, and run it only after the user's explicit yes.
 - Never invent people, companies or why they match: only what the tools returned.

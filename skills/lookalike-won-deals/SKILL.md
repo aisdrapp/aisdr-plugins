@@ -47,7 +47,7 @@ Creating the campaign runs its first lead search, which spends lead credits; the
 
 ## 4. Check it
 
-Follow the build with `get_campaigns` and `view: "build_status"` until the messaging and the lead search are done, then report the real lead count and any blockers. Show the copy with `view: "preview"`. Launch only on a separate yes, with `update_campaign`, `action: "settings"`, the campaign id in `campaignIds`, `operation: "changeCampaignStatus"` and the Active status in `payload`, and only when `build_status` shows no blockers. It returns a plan first; confirm only after the yes.
+Follow the build with `get_campaigns` and `view: "build_status"` until the messaging and the lead search are done, then report the real lead count and any blockers. Show the copy with `preview_messages` (it is free and returns a plan first; confirm only after the yes). Launch only on a separate yes, with `update_campaign`, `action: "settings"`, the campaign id in `campaignIds`, `operation: "changeCampaignStatus"` and the Active status in `payload`, and only when `build_status` shows no blockers. It returns a plan first; confirm only after the yes.
 
 ## Guardrails
 

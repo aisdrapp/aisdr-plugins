@@ -22,7 +22,7 @@ Non-admins see only their own mailboxes. If teammates' mailboxes are missing, sa
 ## Plan new mailboxes
 
 1. Ask how many mailboxes and for whom (the user, or teammates by email) if the user did not say.
-2. Call `get_mailboxes` with `view: "options"` (pass `website` only if the user gave a different one). Show the mailbox and domain credits, the domains the company already owns with their mailbox counts, and a few lookalike domains to buy. Each credit buys one mailbox or one domain, and a domain holds at most `mailboxesPerDomainLimit` mailboxes.
+2. Call `get_mailboxes` with `view: "options"` (pass `website` only if the user gave a different one). Show the mailbox and domain credits, the domains the company already owns with their mailbox counts, and a few lookalike domains AiSDR can set up. Each credit buys one mailbox or one domain, and a domain holds at most `mailboxesPerDomainLimit` mailboxes.
 3. If the user asked for a plan only, stop here.
 
 ## Order
@@ -31,7 +31,7 @@ Call `setup_mailboxes` with `action: "order"`, the `domains` the user picked, `m
 
 The first call orders nothing: it returns the exact addresses, domains and credits. Show them and ask `data.decision`. Say that the order spends credits and cannot be undone. Only after the user's explicit yes, call again with the same arguments plus `confirmationToken` (valid 10 minutes).
 
-If credits are short, say so and give the `buyCreditsUrl` from the result. Never order fewer mailboxes than asked without the user's agreement.
+If credits are short, say so plainly and change nothing: no purchase link, billing page or instruction to buy more. Never order fewer mailboxes than asked without the user's agreement.
 
 After the order, explain the warm-up. It starts automatically once the domain is set up, which can take up to a few days. From then on the mailboxes can send in campaigns, at a daily cap AiSDR raises every week. There is no separate warm-up step to turn on.
 
@@ -49,6 +49,6 @@ If `canHeal` is false, tell the user to ask a Sender Admin or the mailbox owner.
 
 ## Guardrails
 
-- Never order, buy or heal without the user's explicit yes to that exact plan.
+- Never order or heal without the user's explicit yes to that exact plan.
 - Never guess an `integrationTokenId` or a domain; take them from the tool results.
 - Never say a mailbox is ready, warmed up or healing before the tools show it.

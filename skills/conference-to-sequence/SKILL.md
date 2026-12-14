@@ -51,11 +51,11 @@ It returns a plan first: how many people it will try and the most it can cost. A
 If `get_company_knowledge` is exposed, read the company's value proposition and proof points. Otherwise use company facts already provided in the conversation, and ask only for missing facts; do not invent a tool or claim Knowledge Hub access. Then ask which the user wants:
 
 - **Drafts to review:** call `draft_messages` with `view: "outreach"`, up to 10 people from the table, `channel` (email by default), and `notes` per person with the event and why they match ("speaking on RevOps at SaaStr Europa"). Pass a `campaignId` or `messagingProfileId` if the user has messaging they like; otherwise the result offers their messaging profiles, so ask which one. Show each draft as its own block with its subject. AiSDR does not send anything from the chat.
-- **A campaign:** call `create_campaign` with `importedLeads: { batchId, segmentIds }` and a strategy whose angle is the event (timing before or right after it, the talk, the booth). Ask for anything the strategy needs that the user has not said. It returns a plan; confirm only after the user's yes, then show the preview with `get_campaigns` and `view: "preview"`. Launching is a separate yes.
+- **A campaign:** call `create_campaign` with `importedLeads: { batchId, segmentIds }` and a strategy whose angle is the event (timing before or right after it, the talk, the booth). Ask for anything the strategy needs that the user has not said. It returns a plan; confirm only after the user's yes, then show the preview with `preview_messages`. Launching is a separate yes.
 
 ## Guardrails
 
 - Never send a message and never say one was sent. The user sends from the AiSDR inbox, or the campaign sends after launch.
 - Never invent event details, people or numbers. If Deep Search finds few people, say so and suggest widening the audience.
-- Work emails returned by the tool may appear in the lead table requested by the user. Never paste phone numbers into the chat; only the returned CSV link carries them.
+- Work emails returned by the tool may appear in the lead table the user asked for. Never paste phone numbers or personal emails into the chat; the CSV link carries work emails only, and phones and personal emails stay in the AiSDR app.
 - Before each paid step, say what it costs. If the balance is short, say so; do not split the work to get around it.

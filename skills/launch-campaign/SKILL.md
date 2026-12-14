@@ -15,7 +15,11 @@ Tools come from the AiSDR connector. `create_campaign` and `update_campaign` nee
 
 ## 1. Gather the strategy
 
-Read `get_company_knowledge` first if that tool is exposed (website, offer, proof points). If it is unavailable, use facts already provided by the user or relevant existing campaign messaging, and ask for the missing facts without claiming Knowledge Hub access. In one message, ask for what is still missing:
+Read `get_company_knowledge` first if that tool is exposed (website, offer, proof points) so you ask only for what it does not cover. If it is unavailable, use facts already provided by the user or relevant existing campaign messaging, and ask for the missing facts without claiming Knowledge Hub access.
+
+If the user has no campaign in mind yet ("build me a campaign", "what should we launch") and `get_company_knowledge` is exposed, also call it with `section: "campaign_ideas"`: these are the campaign ideas AiSDR researched for this company (the Knowledge Hub's Insights). Offer the two or three that fit best, each with its audience, signal and angle, and let the user pick. Build the chosen one from its `brief`: take the audience, offer and angle from the brief and its fields instead of asking for them again. When the user already named a campaign, skip the ideas.
+
+In one message, ask for what is still missing:
 
 - **Audience:** a `batchId` from `find_leads` or `import_leads`, a CRM list, or a description to search for. For a description, follow `get_playbook` with name `choose-lead-source` to pick `leadDatabase` and `searchMode`.
 - **Offer and goal:** what the campaign asks for (a meeting, a trial, a reply).
@@ -39,7 +43,7 @@ If there are blockers, name each one with its fix: for example no active sender 
 
 ## 4. Show what will be sent
 
-Call `get_campaigns` with `view: "preview"` and show each message as its own block with its step, day and subject. These are the messages AiSDR writes for real leads, not copy written by the assistant. If the user wants changes, use the `campaign-messaging-sections` playbook, then preview again.
+Call `preview_messages` with show each message as its own block with its step, day and subject. These are the messages AiSDR writes for real leads, not copy written by the assistant. If the user wants changes, use the `campaign-messaging-sections` playbook, then preview again.
 
 ## 5. Launch
 

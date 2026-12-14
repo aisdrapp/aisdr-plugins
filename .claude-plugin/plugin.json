@@ -1,8 +1,8 @@
 {
   "name": "aisdr",
   "displayName": "AiSDR",
-  "version": "1.0.0",
-  "description": "Plan and launch outreach with AiSDR in Claude. Find buyers with Deep Search, enrich them, build, launch and review email and LinkedIn campaigns, and set up sending mailboxes. Connects the AiSDR MCP server and adds sales workflows that show a plan and wait for your yes before anything costs credits or changes AiSDR.",
+  "version": "1.0.1",
+  "description": "Plan, launch and review B2B email and LinkedIn outreach with AiSDR, with a plan and your yes before every paid step.",
   "author": {
     "name": "AiSDR Inc.",
     "email": "mcp@aisdr.com",

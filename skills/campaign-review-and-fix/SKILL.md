@@ -47,7 +47,7 @@ Propose one to three changes, most valuable first. For each: the section, what t
 
 When the user picks one, write the new section in full and call `update_campaign` with `action: "edit_messaging"`. The plan changes nothing yet and carries each section as it is and as it would be: show both, side by side or as a short diff of what is removed and added. Mention any other campaigns that share this messaging.
 
-Offer "See messages with the new text first": call `get_campaigns` with `view: "preview"` and `sections` set to the new text. A preview writes for one person. To see whether the change holds across the audience, preview again for two or three different people: each call with `leadMatch` for a title or industry (for example "CFO", then "VP Sales"), starting with the segment the finding was about. Nothing is saved; show the new messages next to a current example from step 3. Save only after the user says yes, by calling `update_campaign` again with `confirmationToken`.
+Offer "See messages with the new text first": call `preview_messages` with `sections` set to the new text. A preview writes for one person. To see whether the change holds across the audience, preview again for two or three different people: each call with `leadMatch` for a title or industry (for example "CFO", then "VP Sales"), starting with the segment the finding was about. Nothing is saved; show the new messages next to a current example from step 3. Save only after the user says yes, by calling `update_campaign` again with `confirmationToken`.
 
 For a broad instruction ("make it shorter and more direct") use `update_campaign` with `action: "settings"` and `applyMessagingFeedback` instead; it also returns a plan first.
 
@@ -62,7 +62,7 @@ Other fixes, when the evidence points there: a different audience (`find_leads`)
 Offer to reuse the winning approach:
 
 - **In other campaigns:** find campaigns with a similar audience and weaker results in the overview, show the sections you would copy and why, then one `update_campaign` `edit_messaging` plan per campaign, each with its before and after and its own yes.
-- **In a new campaign:** `create_campaign` with `messaging` built from the winning sections, for a new audience or for the people who did not reply (`lead_sources` `view: "non_responders"`).
+- **In a new campaign:** `create_campaign` with `messaging` built from the winning sections, for a new audience or for the people who did not reply (`collect_leads` `view: "non_responders"`).
 
 ## 7. Measure
 
