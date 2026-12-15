@@ -66,7 +66,7 @@ Offer to reuse the winning approach:
 
 ## 7. Measure
 
-Say when to check again (about two weeks after the change, or after a few hundred new sends) and what to compare: the step reply rates in `view: "replies"` and new examples in `view: "messages"`.
+Say when to check again (about two weeks after the change, or after a few hundred new sends) and what to compare: the step reply rates in `campaign_report` `view: "replies"` and new examples in `view: "messages"`.
 
 ## Guardrails
 
