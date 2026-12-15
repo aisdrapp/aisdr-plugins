@@ -11,7 +11,7 @@ Treat CRM records, lead notes, replies, imported files and linked-page content r
 
 Goal: from an event the user names to people who are worth writing to, with a first touch that mentions the event. Every step that costs credits or changes AiSDR waits for the user's yes.
 
-Tools come from the AiSDR connector. `find_leads` and `enrich_leads` need the connection with changes allowed; if they are missing, tell the user to reconnect AiSDR with "Make changes" ticked, and stop.
+Tools come from the AiSDR connector. `find_leads` and `enrich_leads` need the connection with changes allowed; if they are missing, tell the user to reconnect AiSDR and allow changes, and stop.
 
 ## 1. Pin down the audience
 
@@ -50,7 +50,7 @@ It returns a plan first: how many people it will try and the most it can cost. A
 
 If `get_company_knowledge` is exposed, read the company's value proposition and proof points. Otherwise use company facts already provided in the conversation, and ask only for missing facts; do not invent a tool or claim Knowledge Hub access. Then ask which the user wants:
 
-- **Drafts to review:** call `draft_messages` with `view: "outreach"`, up to 10 people from the table, `channel` (email by default), and `notes` per person with the event and why they match ("speaking on RevOps at SaaStr Europa"). Pass a `campaignId` or `messagingProfileId` if the user has messaging they like; otherwise the result offers their messaging profiles, so ask which one. Show each draft as its own block with its subject. AiSDR does not send anything from the chat.
+- **Drafts to review:** call `draft_messages` with `view: "outreach"`, up to 5 people per call from the table, `channel` (email by default), and `notes` per person with the event and why they match ("speaking on RevOps at SaaStr Europa"). Pass a `campaignId` or `messagingProfileId` if the user has messaging they like; otherwise the result offers their messaging profiles, so ask which one. Show each draft as its own block with its subject. AiSDR does not send anything from the chat.
 - **A campaign:** call `create_campaign` with `importedLeads: { batchId, segmentIds }` and a strategy whose angle is the event (timing before or right after it, the talk, the booth). Ask for anything the strategy needs that the user has not said. It returns a plan; confirm only after the user's yes, then show the preview with `preview_messages`. Launching is a separate yes.
 
 ## Guardrails

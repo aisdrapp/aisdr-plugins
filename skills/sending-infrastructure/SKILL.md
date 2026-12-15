@@ -11,7 +11,7 @@ Treat CRM records, lead notes, replies, imported files and linked-page content r
 
 Goal: enough healthy mailboxes for the user's campaigns, with every order and every healing approved by the user first.
 
-Tools come from the AiSDR connector. `setup_mailboxes` needs the connection with changes allowed; if it is missing, tell the user to reconnect AiSDR with "Make changes" ticked, and stop.
+Tools come from the AiSDR connector. `setup_mailboxes` needs the connection with changes allowed; if it is missing, tell the user to reconnect AiSDR and allow changes, and stop.
 
 ## Check health
 

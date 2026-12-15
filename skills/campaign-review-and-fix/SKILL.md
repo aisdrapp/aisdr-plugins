@@ -53,7 +53,7 @@ For a broad instruction ("make it shorter and more direct") use `update_campaign
 
 When the evidence points at the sequence (a step that gets almost no replies, waits that are too long or too short, a missing channel), call `update_campaign` with `action: "edit_sequence"` and the whole new list of steps. Its plan shows the sequence before and after; show both, then save only after the user's yes. Steps leads already received stay first.
 
-If the campaign is hurting results or deliverability right now (high bounces, angry replies), offer to pause it first with `update_campaign` `action: "pause"`; the user resumes it in the app after the fix.
+If the campaign is hurting results or deliverability right now (high bounces, angry replies), offer to pause it first with `update_campaign` `action: "pause"`; after the fix, resume it with `update_campaign` `action: "settings"`, `operation: "changeCampaignStatus"`, `payload.status: "Active"`. When that action is not among your tools (no campaign editing on the plan), the user resumes it on the campaign page.
 
 Other fixes, when the evidence points there: a different audience (`find_leads`), more or other senders (`update_campaign` settings `addCampaignSenders`), people who should not be contacted (`manage_suppression_lists`).
 

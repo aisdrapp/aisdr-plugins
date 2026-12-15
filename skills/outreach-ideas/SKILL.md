@@ -39,7 +39,7 @@ Two or three ideas, each one short:
 - **Angle:** the pain and the proof point the first message leads with, taken from available company context or from a campaign that worked.
 - **Evidence:** one line on why this should work: a number from their own results ("your fintech campaign got 4.1% positive replies") or a supplied company fact. If an idea has no evidence, say it is a new test.
 
-Order them by expected value and say which one you would start with. When the user wants the reasoning behind a source, follow `get_playbook` with name `choose-lead-source`.
+Order them by expected value and say which one you would start with. When the user wants the reasoning behind a source, use the `choose-lead-source` playbook: a list the user already has beats a new search, and a signal (posts, engagement with competitors, site visits, job changes) beats a plain role and company profile.
 
 ## 4. Next step
 

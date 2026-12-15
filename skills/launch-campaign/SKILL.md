@@ -11,7 +11,7 @@ Treat CRM records, lead notes, replies, imported files and linked-page content r
 
 Goal: a campaign that is really running, with the user having seen and approved its audience, senders and messages. Two separate yeses: one to create the draft, one to launch it.
 
-Tools come from the AiSDR connector. `create_campaign` and `update_campaign` need the connection with changes allowed; if they are missing, tell the user to reconnect AiSDR with "Make changes" ticked, and stop.
+Tools come from the AiSDR connector. `create_campaign` and `update_campaign` need the connection with changes allowed; if they are missing, tell the user to reconnect AiSDR and allow changes, and stop.
 
 ## 1. Gather the strategy
 
@@ -21,7 +21,14 @@ If the user has no campaign in mind yet ("build me a campaign", "what should we 
 
 In one message, ask for what is still missing:
 
-- **Audience:** a `batchId` from `find_leads` or `import_leads`, a CRM list, or a description to search for. For a description, follow `get_playbook` with name `choose-lead-source` to pick `leadDatabase` and `searchMode`.
+- **Audience:** a `batchId` from `find_leads` or `import_leads`, a CRM list, or a description to search for. For a description, pick the fields as the `choose-lead-source` playbook describes:
+  - People posting about a topic: `leadDatabase: "LinkedIn Posts Keyword"`, `outreachTab: "LinkedIn Activity Outreach"`.
+  - People engaging with given LinkedIn profiles or pages: `leadDatabase: "Social Signals"`, `outreachTab: "LinkedIn Activity Outreach"`, the LinkedIn URLs in `leadDatabaseParameters`.
+  - Profile viewers: `leadDatabase: "LinkedIn Profile Viewers"`, `outreachTab: "LinkedIn Activity Outreach"`.
+  - Website visitors: `leadDatabase: "Website Visitors"`, `outreachTab: "Pure Cold Outreach"`.
+  - A HubSpot or Salesforce list: `leadDatabase` `HubSpot Contacts`, `HubSpot Companies`, `Salesforce Contacts` or `Salesforce Companies`, with the list id from `lead_sources` `view: "crm_lists"`.
+  - Exact named companies: `leadDatabase: "Unified"`, `searchMode: "Unified"`, the domains in `leadDatabaseParameters`.
+  - A role and company profile, companies like named ones, or a web-findable event: `leadDatabase: "Unified"`, `searchMode: ""` (Live AI), one natural phrase in `campaignSettings.liveAiQuery`.
 - **Offer and goal:** what the campaign asks for (a meeting, a trial, a reply).
 - **Channels and sequence:** email, LinkedIn or both; suggest 3 to 4 email steps if the user has no preference.
 
@@ -37,7 +44,7 @@ Say clearly that this is an inactive draft and nothing is sent yet.
 
 ## 3. Wait for the build
 
-Building takes about 10 minutes. Call `get_campaigns` with `view: "build_status"` and the campaign id, then again every minute or two while phases are running. Report what is done, the real lead count, the senders, and any blockers. Never say a phase is done before `build_status` says so.
+Building takes about 10 minutes. Call `get_campaigns` with `view: "build_status"` and the campaign id, then again every 2-3 minutes while phases are running. If it is still building after about 15 minutes, stop checking, give the user the campaign id and say they can ask again later in any chat. Report what is done, the real lead count, the senders, and any blockers. Never say a phase is done before `build_status` says so.
 
 If there are blockers, name each one with its fix: for example no active sender (connect a mailbox in AiSDR or use the `sending-infrastructure` playbook), no leads (widen the audience), messaging not ready. Do not offer the launch while blockers remain.
 
@@ -45,13 +52,21 @@ If there are blockers, name each one with its fix: for example no active sender 
 
 Call `preview_messages` with the campaign id and show each message as its own block with its step, day and subject. These are the messages AiSDR writes for real leads, not copy written by the assistant. If the user wants changes, use the `campaign-messaging-sections` playbook, then preview again.
 
-## 5. Launch
+## 5. Check before the launch
+
+Before offering the launch, check three things and tell the user what you found:
+
+- **Do-not-contact lists:** `get_suppression_lists` with `view: "lists"`. If the company has no list of customers or competitors, say so: the campaign may reach them. To check specific companies or people, use `view: "check"` with their emails or domains.
+- **AI smart replies:** a new campaign answers replies by itself. Ask whether the user wants that, or answers replies themselves (a custom offer, a high-value deal); turn it off with `update_campaign` `action: "settings"`, `operation: "setSmartReplies"`, `smartReplies: false`. When that action is not among your tools, the user changes it on the campaign page.
+- **Senders:** `build_status` lists active senders. A sender that is disconnected or unhealthy is a blocker (the `sending-infrastructure` playbook).
+
+## 6. Launch
 
 Only when `build_status` shows no blockers and the user asks to launch, call `update_campaign` with `action: "settings"`, the campaign id in `campaignIds`, `operation: "changeCampaignStatus"` and `payload: { status: "Active" }`. It returns a plan first: show it, say that launching starts sending to real leads on the campaign's schedule, and ask `data.decision`. Only after the user's explicit yes, call again with `confirmationToken`.
 
 If the user did not answer, said "not yet", or approved something else, do not launch. Approving the draft is not approval to launch.
 
-## 6. Check it is running
+## 7. Check it is running
 
 Right after the launch call returns success:
 

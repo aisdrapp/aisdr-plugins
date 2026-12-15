@@ -43,7 +43,7 @@ Both changes return a plan first; apply after the user's yes. If other campaigns
 
 AiSDR adds its own personalization from each lead's research (news, LinkedIn profile and posts, company facts) to the steps where lead personalization is on. Sections cannot give a step research it does not get.
 
-- Previews and `get_campaigns` `view: "build_status"` mark each email "(personalized)" or "(not personalized: no lead research)". Check this first when the user expects research in a step: if researched facts appear in some steps and never in another, that step's personalization is off. No section wording fixes it; the user turns it on for that step in the app's campaign Builder.
+- Previews and `get_campaigns` `view: "build_status"` mark each email "(personalized)" or "(not personalized: no lead research)". Check this first when the user expects research in a step: if researched facts appear in some steps and never in another, that step's personalization is off. No section wording fixes it: turn it on for that step with `update_campaign` `action: "edit_sequence"` (`personalized: true` on the step), after the user's yes.
 - To steer how research is used, write it as a rule ("open with the lead's most recent company news in one sentence"), not as a fact. Never put a real lead's facts into a section: every lead would get them.
 - Use `{{First Name}}` and `{{Company Name}}` placeholders, never a real name.
 
