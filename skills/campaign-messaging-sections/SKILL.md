@@ -30,6 +30,17 @@ Each message gets only the sections for its kind, so a rule in the wrong section
 
 So: a rule for the first email goes in `initial_email_rules`; a rule for all emails goes in `writing_style` or `email_style_example`; a rule for everything goes in `content_guardrails` or `custom_instruction`.
 
+Start with these eight; they decide most of what the lead reads:
+
+1. `email_style_example`: one full email in the voice the user wants. Use a real one they like; it shows tone and length better than a list of rules.
+2. `follow-up_email_examples_to_follow`: one example per follow-up, each with its own reason to write.
+3. `initial_email_structure`: the order of the first email (hook, problem, proof, ask).
+4. `pain_points`: the two or three problems this audience really has, in its words.
+5. `values`: what the product changes for them, with numbers only when they are real.
+6. `case_studies`: proof from similar customers.
+7. `content_guardrails`: what must never be said, for every channel.
+8. `reply_rulebook`: how AI smart replies answer questions, objections and meeting requests. Check it before smart replies stay on.
+
 ## 2. Pick the tool
 
 - **See the current sections:** `get_campaigns` with `view: "messaging"`.

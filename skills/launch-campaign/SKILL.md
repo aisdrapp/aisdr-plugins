@@ -31,6 +31,7 @@ In one message, ask for what is still missing:
   - A role and company profile, companies like named ones, or a web-findable event: `leadDatabase: "Unified"`, `searchMode: ""` (Live AI), one natural phrase in `campaignSettings.liveAiQuery`.
 - **Offer and goal:** what the campaign asks for (a meeting, a trial, a reply).
 - **Channels and sequence:** email, LinkedIn or both; suggest 3 to 4 email steps if the user has no preference.
+- **Who writes the messaging:** AiSDR generates it from your brief (10-20 minutes), or you write its sections yourself in `create_campaign` `messaging.sections` (ready at once, so the build takes a few minutes). The campaign costs the same either way. Suggest writing it yourself when the user is in a hurry or already has copy they like; the `campaign-messaging-sections` playbook says which sections matter.
 
 Never invent the offer, the proof points or the audience.
 

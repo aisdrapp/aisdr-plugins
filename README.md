@@ -71,6 +71,7 @@ a name, job title, employer, company website, city or country, professional prof
 from lead results, including chat responses, result cards and CSV downloads. The sources below describe data
 available to AiSDR across its platform. For example, a provider may supply phone numbers for use in the AiSDR
 app without exposing them through Claude.
+Messages are shown as written, so a reply can include contact details its sender put in it, such as a signature.
 
 **Campaign safeguards.** AiSDR automatically recognizes opt-out replies and checks suppression lists before each send.
 Customers can enable an unsubscribe link for every email in a campaign. Recipients can also reply directly to the
