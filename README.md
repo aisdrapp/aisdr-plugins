@@ -10,8 +10,9 @@ Use the same conversation to review replies, troubleshoot a stalled campaign or 
 
 1. Use an AiSDR account on Solo or higher with MCP access. Pay-as-you-go accounts are not eligible.
 2. Install the plugin, open the AiSDR connector and sign in to AiSDR through OAuth.
-3. Select **Make changes** to run lead searches, spend credits or change campaigns. Leave it unchecked
-   for read-only access to existing campaigns and reports.
+3. On the consent screen, keep **Also allow changes** ticked to run lead searches, spend credits or change
+   campaigns, and **Also allow sending replies** to answer leads from the chat. Untick both for read-only access
+   to existing campaigns and reports.
 
 The plugin connects to the AiSDR MCP server at `https://api.aisdr.com/mcp`. It includes no credentials.
 
@@ -36,6 +37,8 @@ The plugin connects to the AiSDR MCP server at `https://api.aisdr.com/mcp`. It i
 - **Approve the launch separately.** Creating a draft does not start outreach. Once you approve the launch,
   AiSDR schedules messages using the campaign’s sending window and connected senders. An active campaign
   does not mean an email has already been delivered.
+- **Confirm each reply.** A reply to a lead is sent only after you see the recipient, the sender and the whole text
+  and say yes. Each reply needs its own confirmation.
 - **Use existing credits.** Lead searches and enrichment use your company’s MCP credits. Mailbox and domain
   orders use separate infrastructure credits and cannot be undone once confirmed. You cannot purchase
   additional credits in Claude. If the balance is too low, the action stops.
@@ -57,7 +60,7 @@ The plugin connects to the AiSDR MCP server at `https://api.aisdr.com/mcp`. It i
 | `relaunch-non-responders` | Reach people who did not reply to past campaigns with a new campaign and a different angle. |
 | `monitor-to-campaign` | Turn monitor signals, such as job changes, into a campaign that keeps adding new matches. |
 | `import-list` | Bring in your own list or CRM records, fill in missing work emails and build a campaign from it. |
-| `inbox-replies` | Review replies that need an answer, draft responses and choose whether AI answers replies itself. |
+| `inbox-replies` | Review replies that need an answer, draft responses, send them after you confirm the text, and choose whether AI answers replies itself. |
 
 ## Your data
 
@@ -131,7 +134,7 @@ You can also remove the connector in Claude.
 
 ## Troubleshooting
 
-- **Read-only connection:** Reconnect AiSDR and select **Make changes** if you want to run searches or edit campaigns.
+- **Read-only connection:** Reconnect AiSDR and keep **Also allow changes** ticked if you want to run searches or edit campaigns.
 - **Insufficient credits:** The action did not run. Ask your workspace admin to check the available balance.
 - **Missing tools:** Check your plan and workspace permissions, then reconnect. Contact support if tools are still missing.
 

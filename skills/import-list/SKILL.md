@@ -23,7 +23,7 @@ Show the summary (seniority, departments, industries, locations, email and Linke
 
 ## 3. Fill gaps (optional)
 
-When many people have no work email (for email) or no LinkedIn URL (for LinkedIn), offer `enrich_leads` with the `batchId`. It returns a plan with the most it can cost; a miss costs nothing. Phone numbers and personal emails, when found, stay in AiSDR and never come back to the chat.
+When many people have no work email (for email) or no LinkedIn URL (for LinkedIn), offer `enrich_leads` with the `batchId`. It returns a plan with the most it can cost; a miss costs nothing.
 
 ## 4. Choose and create the campaign
 

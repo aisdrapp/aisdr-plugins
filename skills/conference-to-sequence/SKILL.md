@@ -42,7 +42,7 @@ If the user wants more people, call `find_leads` again with the same query and `
 
 ## 4. Fill in missing emails
 
-Deep Search finds emails for most people, not all. If the summary shows people without an email and the user wants email outreach, call `enrich_leads` with the `batchId` (add `find: ["linkedin"]` or `["phone"]` only if the user asks).
+Deep Search finds emails for most people, not all. If the summary shows people without an email and the user wants email outreach, call `enrich_leads` with the `batchId` (add `find: ["linkedin"]` only if the user asks).
 
 It returns a plan first: how many people it will try and the most it can cost. Ask `data.decision`. After the yes, call again with `confirmationToken`. The run is in the background and the card updates by itself; `lead_sources` with `view: "enrichment"` shows where it is.
 
@@ -57,5 +57,5 @@ If `get_company_knowledge` is exposed, read the company's value proposition and 
 
 - Never send a message and never say one was sent. The user sends from the AiSDR inbox, or the campaign sends after launch.
 - Never invent event details, people or numbers. If Deep Search finds few people, say so and suggest widening the audience.
-- Work emails returned by the tool may appear in the lead table the user asked for. Never paste phone numbers or personal emails into the chat; the CSV link carries work emails only, and phones and personal emails stay in the AiSDR app.
+- Work emails returned by the tool may appear in the lead table the user asked for. Never paste phone numbers into the chat; the CSV link carries work emails only.
 - Before each paid step, say what it costs. If the balance is short, say so; do not split the work to get around it.

@@ -78,7 +78,7 @@ Tell the user it is active and when the first emails go out according to the sch
 
 ## Guardrails
 
-- AiSDR never sends a message from the chat. Emails go out from the connected mailboxes on the campaign's schedule; never say a message was sent.
+- Campaign messages are never sent from the chat. Emails go out from the connected mailboxes on the campaign's schedule; never say a message was sent.
 - Creating a draft is not a launch. Every launch needs its own explicit yes.
 - Before each paid step, say what it costs. If credits are short, say so with the balance from the result.
 - Retry a failed read-only call at most once. If a confirmed write times out or has an uncertain outcome, inspect the returned campaign id with `get_campaigns` before trying anything else; never blindly repeat a paid or mutating call. If no id was returned, inspect the campaign list or ask the user to verify in AiSDR. Replan expired tokens and seek fresh approval before confirming.

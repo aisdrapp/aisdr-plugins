@@ -42,7 +42,7 @@ If a read-only call fails, explain it and retry at most once. If a confirmed sea
 
 ## 4. Fill in what is missing
 
-If people are missing an email and the user wants email outreach, call `enrich_leads` with the `batchId`. Add `find: ["linkedin"]` when the user wants LinkedIn outreach and profiles are missing. Phones only when the user asks.
+If people are missing an email and the user wants email outreach, call `enrich_leads` with the `batchId`. Add `find: ["linkedin"]` when the user wants LinkedIn outreach and profiles are missing.
 
 It returns a plan first: how many people it will try and the most it can cost, charged only for what is found. Ask `data.decision`; after the yes, call again with `confirmationToken`. The run is in the background and the card updates by itself; `lead_sources` with `view: "enrichment"` shows where it is.
 
@@ -53,6 +53,6 @@ Offer to build a campaign from these people with the `launch-campaign` playbook 
 ## Guardrails
 
 - Never guess an email or a LinkedIn URL. Missing stays missing; the CSV link carries the full batch.
-- Phone numbers and personal emails never go into the chat or the CSV: AiSDR saves them, and the user sees them in the AiSDR app.
+- Phone numbers never go into the chat or the CSV.
 - Before each paid step, say what it costs, and run it only after the user's explicit yes.
 - Never invent people, companies or why they match: only what the tools returned.
